@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sync Wall - Client</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="container">
+  <h1>Client Panel</h1>
+  
+  <div class="card">
+    <div class="row">
+      <div>Status: <span id="connStatus">Connecting...</span></div>
+      <div>Clock offset: <span id="offset">n/a</span> ms</div>
+    </div>
+  </div>
+
+  <!-- Device Settings (same as admin) -->
+  <div class="card">
+    <h3>This Device Settings</h3>
+    <label>Device Index (position in grid): 
+      <input id="deviceIndex" type="number" min="0" value="0">
+      <span class="small">Your position in the video wall grid (0 = top-left)</span>
+    </label>
+    <button id="fullscreenBtn" class="btn">Fullscreen</button>
+  </div>
+
+  <!-- Media Display (same as admin) -->
+  <div class="card">
+    <h3>Media Display</h3>
+    <div class="small">Waiting for sync command from admin...</div>
+    <div id="playerContainer" class="player-container"></div>
+  </div>
+
+  <script type="module" src="/js/client.js"></script>
+</body>
+</html>

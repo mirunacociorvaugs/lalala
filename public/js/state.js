@@ -1,0 +1,1 @@
+export const state={ws:null,offset:0};

@@ -1,0 +1,84 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sync Wall - Admin</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="container">
+  <h1>Admin Panel</h1>
+
+  <div class="card">
+    <div class="row">
+      <div>Clients connected: <strong><span id="clientsCount">0</span></strong></div>
+      <div>Status: <span id="connStatus">Connecting...</span></div>
+      <div>Clock offset: <span id="offset">n/a</span> ms</div>
+    </div>
+  </div>
+
+  <!-- Device Settings (same as client) -->
+  <div class="card">
+    <h3>This Device Settings</h3>
+    <label>Device Index (position in grid): 
+      <input id="deviceIndex" type="number" min="0" value="0">
+      <span class="small">Your position in the video wall grid</span>
+    </label>
+  </div>
+
+  <!-- Admin Controls -->
+  <div class="card">
+    <h3>Wall Configuration</h3>
+    <div class="grid">
+      <label>Rows: <input id="rows" type="number" min="1" value="2"></label>
+      <label>Cols: <input id="cols" type="number" min="1" value="2"></label>
+      <label>Total Devices: <input id="total" type="number" min="1" value="4" readonly></label>
+      <label>Mode:
+        <select id="mode">
+          <option value="WALL">WALL (split video)</option>
+          <option value="INDIVIDUAL">INDIVIDUAL (same on all)</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Media Source</h3>
+    <div class="grid">
+      <label>Source:
+        <select id="source">
+          <option value="server">Server file</option>
+          <option value="youtube">YouTube</option>
+          <option value="direct">Direct URL</option>
+        </select>
+      </label>
+
+      <label id="serverRow" class="hidden">
+        Server file:
+        <select id="serverFile"></select>
+        <span id="serverHint" class="small"></span>
+      </label>
+
+      <label id="urlRow">
+        URL: <input id="mediaUrl" placeholder="https://youtu.be/VIDEOID or http://...">
+      </label>
+
+      <label>Start at (seconds): <input id="startAt" type="number" min="0" value="0"></label>
+    </div>
+  </div>
+
+  <div class="row">
+    <button id="sync" class="btn primary">Sync All</button>
+    <button id="fullscreenBtn" class="btn">Fullscreen</button>
+  </div>
+
+  <!-- Media Display (same as client) -->
+  <div class="card">
+    <h3>Media Display</h3>
+    <div class="small">This screen shows its portion based on Device Index</div>
+    <div id="playerContainer" class="player-container"></div>
+  </div>
+
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>
